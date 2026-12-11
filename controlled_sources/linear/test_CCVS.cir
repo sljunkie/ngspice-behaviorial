@@ -1,0 +1,17 @@
+*
+.title CCVS test
+.include CCVS.lib
+
+Vs      vcc     gnd     10V
+X1      sp  gnd vcc amp CCVS g = 2
+R1      amp     gnd     100
+R2      sp      gnd     1
+
+.op
+
+.control
+    run
+    print Vs#branch
+    print V(sp)
+.endc
+.end

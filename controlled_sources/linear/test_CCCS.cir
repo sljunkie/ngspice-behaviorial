@@ -1,0 +1,18 @@
+*
+.title CCCS test
+.include CCCS.lib
+
+Vs      vcc     gnd     10V
+X1      sp  gnd vcc amp CCCS g = 2
+R1      amp     gnd     100
+R2      sp      imeas   1
+Vmeas   imeas   gnd     0
+
+.op
+
+.control
+    run
+    print Vs#branch
+    print Vmeas#branch
+.endc
+.end

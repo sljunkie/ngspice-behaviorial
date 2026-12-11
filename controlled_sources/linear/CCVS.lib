@@ -1,0 +1,10 @@
+** Current-Controlled Voltage Source
+.subckt CCVS    sp  sm  cp  cm  g = 1
+*               |   |   |   |
+*               |   |   |->-|  <-- controlleR current
+*               |   |
+*               +   -   <--------- controlleD voltage source
+*
+    vMeas   cp  cm  0            ; Voltage source to measure the input current
+    Hsour   sp  sm  vMeas   g
+.ends CCCS
