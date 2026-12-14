@@ -1,6 +1,7 @@
 # About
 
-This library bundles some useful ngspice components, models, etc.
+This library bundles some useful ngspice components, models, etc. based on
+behaviorial (B) and dependent linear (E, F, G, H) sources.
 
 ## Test Examples
 ### Sum
@@ -9,13 +10,13 @@ This library bundles some useful ngspice components, models, etc.
 .title Test Gain
 *                 ______
 *                |      \
-*   input >----->|╳ gain >-----> output = {gain ╳ input}
+*   input >----->|× gain >-----> output = {gain × input}
 *                |______/
 
 .include gain.lib
 
-Bin     input       gnd     v=1.5+2.5*sin(6.28*60*time)
-Xgain   input       output  GAIN gain=2
+Bin     input       gnd     v = 1.5 + 2.5 * sin(2 * pi * 60 * time)
+Xgain   input       output  GAIN gain = 2
 
 .tran 100u 30m iuc
 
@@ -37,7 +38,7 @@ Xgain   input       output  GAIN gain=2
 .include integrator.lib
 
 * Testing subcircuit INTEGRATOR
-Bin     input   gnd     v=time
+Bin     input   gnd     v = time
 Xint    input   out     INTEGRATOR
 
 .tran 10u 50m uic
@@ -57,15 +58,13 @@ Xint    input   out     INTEGRATOR
 
 * Generate input signals
 Vfreq     freq        gnd       4000
-Vsine     signal      gnd       SIN(0 1 60)
+Vsine     signal      gnd       dc 0 sin 0 1 60
 
 * Feed signals to pwm generator
 xpwm      signal      freq      pwm          PWM3
 
 * Filter output
 .param order = 2
-
-
 
 .if (order == 1) $ RC
   Rf        pwm         filtered    1000
@@ -85,4 +84,4 @@ xpwm      signal      freq      pwm          PWM3
 .endc
 ```
 
-![](misc/pwm_example.png)
+![](pwm_generator/test_pwm_generator.svg)

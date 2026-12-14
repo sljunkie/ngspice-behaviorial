@@ -1,0 +1,16 @@
+IDIODE1 test deck
+
+.include ideal_diode.lib
+
+Bv      1       gnd     v = 220 * sqrt(2) * sin(2 * pi * 60 * time)
+R1      1       Vdiode  1
+Xd      Vdiode  gnd     IDIODE1 Vf = 0.7
+
+.tran .1m 30m uic
+
+.control
+    run
+    plot Bv#branch v(1) 
+    plot v(Vdiode)
+.endc
+.end

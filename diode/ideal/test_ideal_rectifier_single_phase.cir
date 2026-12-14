@@ -1,0 +1,36 @@
+.title Test Ideal Single Phase Rectifier
+
+.include ideal_diode.lib
+
+* Source
+Bg      in      gmid    v = 220 * sqrt(2) * sin(2 * pi * 60 * time)
+Rg      gmid    gnd     10m
+
+* Rectifier
+XD1     in       pos      IDIODE1
+XD2     neg      in       IDIODE1
+XD3     gnd      pos      IDIODE1
+XD4     neg      in       IDIODE1 
+
+* Load
+* Cload pos     res     47uF
+* Rload res     neg     10m
+Lload   pos     res     100m
+Rload   res     neg     2
+
+.tran .1ms 200ms uic
+
+.control
+    run
+    plot bg#branch
+    let v(out) = v(pos) - v(neg)
+    plot v(in) v(out)
+    *
+    * fft analysis
+    *
+    let fft_in = v(in)
+    let fft_out = v(out)
+    linearize fft_in fft_out
+    fft fft_in fft_out
+    plot mag(fft_in) mag(fft_out) xlimit 0 2000
+.endc

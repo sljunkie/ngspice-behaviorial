@@ -3,16 +3,14 @@
 .include pwm_generator.lib
 
 * Generate input signals
-Bfreq     freq        gnd       v=4000*log10(time/20m+0.001)
-Vsine     signal      gnd       SIN(0 1 60)
+Bfreq     freq        gnd       v = 4000 * log10(time / 20m + 0.001)
+Vsine     signal      gnd       dc 0 sin 0 1 60
 
 * Feed signals to pwm generator
 xpwm      signal      freq      pwm          PWM3
 
 * Filter output
 .param order = 2
-
-
 
 .if (order == 1) $ RC
   Rf        pwm         filtered    1000

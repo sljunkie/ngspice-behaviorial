@@ -4,15 +4,13 @@
 
 * Generate input signals
 Vfreq     freq        gnd       4000
-Vsine     signal      gnd       SIN(0 1 60)
+Vsine     signal      gnd       dc 0 sin 0 1 60
 
 * Feed signals to pwm generator
 xpwm      signal      freq      pwm          PWM3
 
 * Filter output
 .param order = 2
-
-
 
 .if (order == 1) $ RC
   Rf        pwm         filtered    1000
@@ -28,5 +26,8 @@ xpwm      signal      freq      pwm          PWM3
 
 .control
   run
-  plot v(signal) v(pwm) v(filtered)
+  set hcopydevtype = svg
+  set color0 = white
+  set color1 = black
+  hardcopy test_pwm_generator.svg v(signal) v(pwm) v(filtered)
 .endc
