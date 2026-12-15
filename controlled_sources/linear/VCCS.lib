@@ -1,0 +1,9 @@
+** Voltage-Controlled Voltage Source
+.subckt VCCS    sp  sm  cp  cm  g = 1
+*               |   |   |   |
+*               |   |   +   -  <-- controlleR voltage
+*               |   |
+*               |->-|   <---------- controlleD current source
+*
+    Gsour   sp  sm  cp  cm  g
+.ends VCCS

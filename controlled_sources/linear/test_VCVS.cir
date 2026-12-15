@@ -1,0 +1,16 @@
+*
+.title VCVS test
+.include VCVS.lib
+
+Vs      vcc     gnd     10V
+X1      sp  gnd vcc gnd VCVS g = 2
+R1      sp      gnd     1
+
+.op
+
+.control
+    run
+    print Vs#branch
+    print V(sp)
+.endc
+.end

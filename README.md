@@ -1,7 +1,7 @@
 # About
 
 This library bundles some useful ngspice components, models, etc. based on
-behaviorial (B) and dependent linear (E, F, G, H) sources.
+behaviorial (B) and dependent (E, F, G, H) sources.
 
 ## Test Examples
 ### Sum
