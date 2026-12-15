@@ -14,9 +14,9 @@
 *                C
 *
 
-.subckt SIMPLE_DIODE 1 2 bv=800 is=1e-13 n=1.05 rs=100m C=100pF
+.subckt SIMPLE_DIODE 1 2 bv = 800 is = 1e-13 n = 1.05 rs = 100m C = 100pF
     D1 1 2 DMOD
-    .model DMOD D (bv={bv} is={is}
-    + n={n} rs={rs} CJo={C})
+    .model DMOD D (bv = {bv} is = {is}
+    + n = {n} rs = {rs} cjo = {C})
 .ends SIMPLE_DIODE
 

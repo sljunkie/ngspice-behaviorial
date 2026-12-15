@@ -1,13 +1,15 @@
-.title Test Simple Diode
+*
+.title Simple Diode Test
 .include simple_diode.lib
 
-bV1  1 0 v=10*sin(6.28*60*time)
-R1  1 2 10
-xD1 2 0 SIMPLE_DIODE
+b1 1 0 v = 10 * sin(2 * pi * 60 * time)
+r1 1 2 10
+x1 2 0 SIMPLE_DIODE
 
 .tran 1us 30ms
 .control
     run
-    plot -1*bv1#branch vs v(2)
+    plot -1 * b1#branch vs v(2) xlimit -1. 1. retraceplot
     plot v(2) v(1)
 .endc
+.end
