@@ -1,26 +1,29 @@
-** Division: output = num/den
+** Division: output = num / den
 *
-*                    ________
-*                   |        |
-*     num >-------->|        |
-*                   |   ╱    |-------> output
-*     den >-------->|        |
-*                   |________|
+*                    _______
+*                   |       |
+*     num >-------->|       |
+*                   |   /   |-------> output
+*     den >-------->|       |
+*                   |_______|
 *
-* This function is a two-quadrant divider. It takes two inputs; num (nu-
-* merator) and den (denominator). Divide offsets its inputs, multiplies them by their
-* respective gains, divides the results, multiplies the quotient by the output gain, and
-* offsets the result. The denominator is limited to a value above zero via a user spec-
-* ified lower limit. This limit is approached through a quadratic smoothing function,
-* the domain of which may be specified as a fraction of the lower limit value (default),
-* or as an absolute value. This model will operate in DC, AC and Transient analysis
-* modes. However, in ac analysis it is important to remember that results are invalid
-* unless only one input of the divider is connected to a node that is connected to an
-* ac signal (this is exemplified by the use of the divider to perform a potentiometer
-* function: one input is dc, the other carries the ac signal).
+*      
+* This function is a four-quadrant behavioral divider that computes the
+* ratio of two input signals (num / den) while preventing division-by-zero
+* singularities during simulation.
+*
+* When |den| > eps, the block outputs the exact quotient (num / den).
+* When |den| <= eps, it switches to a regularized expression:
+*
+* (num * den) / (den^2 + eps^2)
+*
+* This keeps the output bounded near zero crossings (peaking at +/- num / (2 * eps)
+* when den = +/- eps) and passes smoothly through 0 when den = 0.
+*
+* Parameters:
+* eps : zero-crossing regularization threshold in Volts (default = 1e-9).
 
-.subckt DIV num den output
-*     Bout    output      gnd     v={ abs(input2) > GMIN ? v(input1) / v(input2) :  }
-    a4 num den output divider
-    .model divider divide( den_lower_limit=1e-9 den_domain=1e-10 fraction=FALSE )
+.subckt DIV num den output eps = 1e-9
+*   B1 output gnd v = { v(num) * v(den) / (pow(v(den), 2) + pow(eps, 2)) }
+    B1 output gnd v = { abs(v(den)) > eps ? v(num) / v(den) : v(num) * v(den) / (pow(v(den), 2) + pow(eps, 2)) }
 .ends DIV
